@@ -312,6 +312,28 @@
   .screens figcaption{font-weight:700}
   .fitbox li::before{font-family:var(--font-head)}
   .steps{font-family:var(--font-body)}
+
+  /* ===== whatsapp screenshots strip ===== */
+  .quotes .w{max-width:none;padding:0}
+  .quotes .w>.kicker,.quotes .w>h2,.strip__note{max-width:var(--w);margin-inline:auto;padding-inline:clamp(18px,4vw,40px);display:block}
+  .quotes .w>h2{margin-bottom:.4rem}
+  .strip{overflow:hidden;margin-top:1.8rem;padding:14px 0 18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  .strip__track{display:flex;width:max-content;animation:strip 55s linear infinite}
+  .strip:hover .strip__track,.strip:active .strip__track{animation-play-state:paused}
+  .strip__set{display:flex;align-items:flex-start;gap:18px;padding-inline-end:18px}
+  .shot{margin:0;width:250px;flex:0 0 auto;background:var(--c-white);border:var(--line) solid var(--c-brown);border-radius:18px;padding:8px;box-shadow:0 5px 0 var(--c-brown);transform:rotate(-1.2deg)}
+  .shot:nth-child(even){transform:rotate(1.1deg);margin-top:22px}
+  .shot img{border-radius:10px;width:100%;height:auto}
+  @keyframes strip{from{transform:translateX(0)}to{transform:translateX(50%)}}
+  .strip__note{font-size:.9rem;color:var(--c-muted);text-align:center;margin-top:.8rem}
+  @media (max-width:760px){.shot{width:210px}.strip__track{animation-duration:40s}}
+  @media (prefers-reduced-motion:reduce){.strip__track{animation:none}.strip{overflow-x:auto}}
+
+  .price .tag{white-space:nowrap;font-size:.9rem}
+  .price .box{padding-top:2.6rem}
+  @media (max-width:420px){.price .tag{font-size:.8rem;padding:.2rem .8rem}}
+
+  .price .tag{inset-inline:0;margin-inline:auto;width:max-content;max-width:92%;transform:rotate(-3deg);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -334,7 +356,7 @@
       </div>
       <img class="hero__logo" src="assets/course-logo.png" alt="שיווק בבדידים">
       <h1>שיווק כמו בסוכנות.<br><em>בלי הסוכנות</em></h1>
-      <p class="hero__dek">השיטה שאנחנו מנהלות איתה את השיווק של יותר מ-50 עסקים, מפורקת לצעדים קטנים שאת עושה לבד, בקצב שלך.</p>
+      <p class="hero__dek">השיטה שאני מנהלת איתה את השיווק של יותר מ-50 עסקים, מפורקת לצעדים קטנים שאת עושה לבד, בקצב שלך.</p>
       <div class="pills">
         <span class="pill">תוכן אורגני</span>
         <span class="pill">פרסום ממומן</span>
@@ -366,7 +388,7 @@
       <span class="kicker">בואי נהיה כנות</span>
       <h2>מכירה את זה?</h2>
       <p>סוכנות הייתה פותרת את זה. אבל סוכנות עולה אלפי שקלים בחודש, ואת רוצה להחזיק את השיווק בידיים שלך.</p>
-      <p><strong>בשביל זה בדיוק בנינו את הקורס.</strong></p>
+      <p><strong>בשביל זה בדיוק בניתי את הקורס.</strong></p>
     </div>
     <div class="chat" aria-label="ככה זה נראה היום">
       <div class="msg">את קמה בבוקר ומרגישה שצריך "לעשות משהו לשיווק"</div>
@@ -385,11 +407,11 @@
       <div class="rv">
         <span class="kicker olive">השיטה</span>
         <h2>איך סוכנות עובדת, <span class="hl">ואיך את תעבדי</span></h2>
-        <p>כשאנחנו נכנסות לעסק, אנחנו לא מתחילות מפוסט. אנחנו מתחילות מסדר: מטרה, קהל, מהלך, מדידה.</p>
+        <p>כשאני נכנסת לעסק, אני לא מתחילה מפוסט. אני מתחילה מסדר: מטרה, קהל, מהלך, מדידה.</p>
       </div>
       <div class="rv d2">
-        <p>ואז חותכות את ההר שנקרא "שיווק" לבדידים. הקוביות הקטנות מכיתה א': משימה קטנה אחת, ואז עוד אחת. לא הכל ביחד.</p>
-        <p><strong>בקורס את מקבלת את הבדידים מוכנים</strong>, באותו סדר שאנחנו עובדות בו עם הלקוחות של הסוכנות.</p>
+        <p>ואז חותכת את ההר שנקרא "שיווק" לבדידים. הקוביות הקטנות מכיתה א': משימה קטנה אחת, ואז עוד אחת. לא הכל ביחד.</p>
+        <p><strong>בקורס את מקבלת את הבדידים מוכנים</strong>, באותו סדר שאני עובדת בו עם הלקוחות של הסוכנות שלי.</p>
       </div>
     </div>
     <div class="blocks" aria-hidden="true">
@@ -449,8 +471,8 @@
     <div class="fitbox no rv d2">
       <h3>פחות מתאים אם</h3>
       <ul>
-        <li>את רוצה שמישהי תיקח את השיווק מהידיים שלך. בשביל זה יש לנו <a href="https://nessdigital360.com">ניהול שיווק</a>, וזו שיחה אחרת</li>
-        <li>את מחפשת קיצור דרך של שבוע. אין כזה, גם לא אצלנו</li>
+        <li>את רוצה שמישהי תיקח את השיווק מהידיים שלך. בשביל זה יש לי את <a href="https://nessdigital360.com">ניהול השיווק של הסוכנות</a>, וזו שיחה אחרת</li>
+        <li>את מחפשת קיצור דרך של שבוע. אין כזה, גם לא אצלי</li>
       </ul>
     </div>
   </div>
@@ -460,13 +482,15 @@
 <section class="quotes">
   <div class="stk sky" aria-hidden="true" style="color:var(--c-brown)"><svg viewBox="0 0 40 40"><path d="M20 33s-13-8-13-17a7 7 0 0 1 13-3 7 7 0 0 1 13 3c0 9-13 17-13 17z"/></svg></div>
   <div class="w">
-    <span class="kicker rv">בוואטסאפ, אחרי שהתחילו לעבוד בשיטה</span>
-    <h2 class="rv">מה אומרות מי שעבדו איתנו</h2>
-    <div class="qgrid">
-      <blockquote class="q rv d1">תקשיבי, עלו לי מיום ראשון 80 עוקבים. זה נטו הרילסים<span class="who">בעלת עסק, אחרי פרק התוכן</span></blockquote>
-      <blockquote class="q rv d2">מטורףףף. ב-24 שעות יותר מ-50 מטפחות, וזה ממש בזכות הבנייה של האינסטגרם<span class="who">בעלת מותג מטפחות</span></blockquote>
-      <blockquote class="q rv d3">נסיה האלופה גרמה לי להבין מה באמת אני צריכה בעסק שלי. מה הנקודות שדורשות חיזוק. כיוונה אותי במקצועיות ועשתה לי שינוי מדהים בשיווק<span class="who">בעלת עסק</span></blockquote>
+    <span class="kicker rv">מהוואטסאפ שלי</span>
+    <h2 class="rv">מה כותבות לי אחרי שמתחילות לעבוד בשיטה</h2>
+    <div class="strip" aria-label="צילומי מסך של הודעות מלקוחות">
+      <div class="strip__track">
+        <div class="strip__set"><figure class="shot"><img src="assets/wa/l5.jpg" alt="צילום מסך של הודעת וואטסאפ מלקוחה" loading="lazy"></figure><figure class="shot"><img src="assets/wa/r4.jpg" alt="צילום מסך של הודעת וואטסאפ מלקוחה" loading="lazy"></figure><figure class="shot"><img src="assets/wa/l2.jpg" alt="צילום מסך של הודעת וואטסאפ מלקוחה" loading="lazy"></figure><figure class="shot"><img src="assets/wa/r2.jpg" alt="צילום מסך של הודעת וואטסאפ מלקוחה" loading="lazy"></figure><figure class="shot"><img src="assets/wa/l1.jpg" alt="צילום מסך של הודעת וואטסאפ מלקוחה" loading="lazy"></figure><figure class="shot"><img src="assets/wa/l4.jpg" alt="צילום מסך של הודעת וואטסאפ מלקוחה" loading="lazy"></figure><figure class="shot"><img src="assets/wa/l3.jpg" alt="צילום מסך של הודעת וואטסאפ מלקוחה" loading="lazy"></figure><figure class="shot"><img src="assets/wa/r3.jpg" alt="צילום מסך של הודעת וואטסאפ מלקוחה" loading="lazy"></figure><figure class="shot"><img src="assets/wa/l6.jpg" alt="צילום מסך של הודעת וואטסאפ מלקוחה" loading="lazy"></figure><figure class="shot"><img src="assets/wa/r6.jpg" alt="צילום מסך של הודעת וואטסאפ מלקוחה" loading="lazy"></figure></div>
+        <div class="strip__set" aria-hidden="true"><figure class="shot"><img src="assets/wa/l5.jpg" alt="צילום מסך של הודעת וואטסאפ מלקוחה" loading="lazy"></figure><figure class="shot"><img src="assets/wa/r4.jpg" alt="צילום מסך של הודעת וואטסאפ מלקוחה" loading="lazy"></figure><figure class="shot"><img src="assets/wa/l2.jpg" alt="צילום מסך של הודעת וואטסאפ מלקוחה" loading="lazy"></figure><figure class="shot"><img src="assets/wa/r2.jpg" alt="צילום מסך של הודעת וואטסאפ מלקוחה" loading="lazy"></figure><figure class="shot"><img src="assets/wa/l1.jpg" alt="צילום מסך של הודעת וואטסאפ מלקוחה" loading="lazy"></figure><figure class="shot"><img src="assets/wa/l4.jpg" alt="צילום מסך של הודעת וואטסאפ מלקוחה" loading="lazy"></figure><figure class="shot"><img src="assets/wa/l3.jpg" alt="צילום מסך של הודעת וואטסאפ מלקוחה" loading="lazy"></figure><figure class="shot"><img src="assets/wa/r3.jpg" alt="צילום מסך של הודעת וואטסאפ מלקוחה" loading="lazy"></figure><figure class="shot"><img src="assets/wa/l6.jpg" alt="צילום מסך של הודעת וואטסאפ מלקוחה" loading="lazy"></figure><figure class="shot"><img src="assets/wa/r6.jpg" alt="צילום מסך של הודעת וואטסאפ מלקוחה" loading="lazy"></figure></div>
+      </div>
     </div>
+    <p class="strip__note">הודעות אמיתיות מוואטסאפ, כמו שהן. בלי שמות, כי לא ביקשתי רשות לפרסם אותם</p>
   </div>
 </section>
 
@@ -496,10 +520,9 @@
   <div class="w">
     <div class="box rv">
       <div class="tag">בלי מחיר מחוק, בלי ספירה לאחור</div>
-      <span class="kicker olive">המחיר</span>
       <div class="amount"><span data-count="390">390</span> <small>₪</small></div>
       <div class="incl">שלושת הפרקים · גישה לתמיד</div>
-      <p>המחיר נמוך בכוונה. אנחנו רוצות שכמה שיותר בעלות עסקים יעבדו בשיטה הזאת.</p>
+      <p>המחיר נמוך בכוונה. אני רוצה שכמה שיותר בעלות עסקים יעבדו בשיטה הזאת.</p>
       <a class="btn btn--lg" href="https://app.icount.co.il/m/86b4f" target="_blank" rel="noopener" data-payment-link><span class="rl"><span>אני רוצה את הקורס</span><span aria-hidden="true">יאללה, מתחילות</span></span></a>
     </div>
   </div>
@@ -526,11 +549,11 @@
       </details>
       <details>
         <summary>זה אותו דבר כמו ניהול השיווק של הסוכנות?</summary>
-        <div class="ans"><p>אותה שיטה, ידיים אחרות. בניהול שיווק אנחנו נכנסות לעסק ומנהלות הכל. בקורס את מקבלת את השיטה ומנהלת בעצמך.</p></div>
+        <div class="ans"><p>אותה שיטה, ידיים אחרות. בניהול שיווק הסוכנות שלי נכנסת לעסק ומנהלת הכל. בקורס את מקבלת את השיטה ומנהלת בעצמך.</p></div>
       </details>
       <details>
         <summary>ומה ההבדל מהליווי העסקי?</summary>
-        <div class="ans"><p>בליווי עובדות יחד, פגישה כל שבוע במשך שלושה חודשים. הקורס הוא הגרסה שעושים לבד. לא בטוחה מה מתאים לך? תכתבי לנו.</p></div>
+        <div class="ans"><p>בליווי אנחנו עובדות יחד, פגישה כל שבוע במשך שלושה חודשים. הקורס הוא הגרסה שעושים לבד. לא בטוחה מה מתאים לך? תכתבי לנו.</p></div>
       </details>
       <details>
         <summary>כמה זה עולה?</summary>
