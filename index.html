@@ -597,7 +597,8 @@
     document.body.classList.add("opened");
     setTimeout(function(){ intro.remove(); }, 900);
   }
-  if (reduce || !intro){ if (intro) intro.remove(); document.body.classList.add("opened"); }
+  var framed = false; try { framed = window.self !== window.top; } catch(e){ framed = true; }
+  if (reduce || !intro || framed){ if (intro) intro.remove(); document.body.classList.add("opened"); }
   else {
     requestAnimationFrame(function(){ intro.classList.add("go"); });
     intro.addEventListener("click", open);
