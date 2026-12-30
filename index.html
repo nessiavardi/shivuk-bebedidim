@@ -10,7 +10,6 @@
   @font-face{font-family:"Reisinger Michal";src:url("assets/Reisinger-Michal-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
   @font-face{font-family:"Modernist";src:url("assets/Modernist-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
   @font-face{font-family:"Modernist";src:url("assets/Modernist-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
-  @font-face{font-family:"Playpen Sans Hebrew";src:url("assets/playpen-sans-hebrew-500-hebrew.woff2") format("woff2");font-weight:500;font-display:swap}
 
   :root{
     --c-brown:#341f11; --c-cream:#fbf9f5; --c-olive:#9e8c2c; --c-gold:#a28b01;
@@ -19,7 +18,7 @@
     --c-faint-sky:#bac5ee; --c-white:#fff; --c-muted:#5b4637;
     --font-head:"Reisinger Michal","Rubik","Arial Hebrew",Arial,sans-serif;
     --font-body:"Modernist","Rubik","Arial Hebrew",Arial,sans-serif;
-    --font-hand:"Playpen Sans Hebrew","Comic Sans MS",cursive;
+    --font-hand:var(--font-body);
     --r-pill:999px; --r-card:28px; --line:2px;
     --w:1080px;
   }
@@ -299,6 +298,20 @@
   .screens img{margin:0 auto;filter:drop-shadow(0 14px 24px rgba(52,31,17,.18))}
   .screens figcaption{font-family:var(--font-hand);color:var(--c-magenta);font-size:1.15rem;margin-top:.6rem}
   .chapters .after{margin-top:1rem}
+
+  /* ===== brand fonts only: labels in Modernist, mini-headings in Reisinger Michal ===== */
+  .hand{font-family:var(--font-body);font-weight:700}
+  .kicker{font-family:var(--font-body);font-weight:700;font-size:.9rem;letter-spacing:.04em;text-transform:none}
+  .hero__brand span{font-family:var(--font-body);font-weight:700;font-size:.85rem;letter-spacing:.03em}
+  .pill,.steps span,.price .tag,.hero__photo .note{font-family:var(--font-body);font-weight:700;font-size:.95rem}
+  .chat .msg.alt.hand{font-family:var(--font-body);font-weight:700}
+  .blk{font-family:var(--font-head);font-weight:700;font-size:clamp(1rem,2vw,1.35rem)}
+  .band{font-family:var(--font-head);font-weight:700;font-size:1.15rem;letter-spacing:.01em}
+  .blocks + .caption,.chapters .after,.q .who,.stat span,.price .incl,.intro .skip,.card .lbl,.screens figcaption{font-family:var(--font-body);font-weight:400}
+  .price .incl{font-weight:700}
+  .screens figcaption{font-weight:700}
+  .fitbox li::before{font-family:var(--font-head)}
+  .steps{font-family:var(--font-body)}
 </style>
 </head>
 <body>
