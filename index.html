@@ -587,16 +587,21 @@
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(en){
       if (!en.isIntersecting) return;
+      if (en.target.hasAttribute("data-count")) { count(en.target); io.unobserve(en.target); return; }
       en.target.classList.add("in");
-      en.target.querySelectorAll("[data-count]").forEach(count);
       io.unobserve(en.target);
     });
   },{threshold:.18, rootMargin:"0px 0px -6% 0px"});
-  document.querySelectorAll(".rv,.chat,.blocks,.steps,.stats,.stk").forEach(function(e){io.observe(e)});
+  document.querySelectorAll(".rv,.chat,.blocks,.steps,.stk").forEach(function(e){io.observe(e)});
+  /* the numbers count only once they are actually on screen */
+  var cio = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if (en.isIntersecting){ count(en.target); cio.unobserve(en.target); } });
+  },{threshold:.6});
+  document.querySelectorAll("[data-count]").forEach(function(e){ e.textContent = "0" + (e.dataset.suffix||""); cio.observe(e); });
 
   function count(el){
     if (el.dataset.done) return; el.dataset.done = "1";
-    var to = parseInt(el.dataset.count,10), suf = el.dataset.suffix || "", t0 = null, dur = 1100;
+    var to = parseInt(el.dataset.count,10), suf = el.dataset.suffix || "", t0 = null, dur = 1500;
     function step(ts){
       if (!t0) t0 = ts;
       var p = Math.min(1,(ts-t0)/dur); p = 1-Math.pow(1-p,3);
